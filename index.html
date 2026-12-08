@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Narmada — River Conservation &amp; Environmental Intelligence</title>
-  <meta name="description" content="Technology-driven solution to monitor, identify, and reduce pollution in the Narmada River (Jabalpur stretch) with citizen participation, virtual health dashboard, and AI eco-assistant." />
+  <meta name="description" content="Technology-driven solution to monitor, predict, simulate, and reduce pollution in the Narmada River (Jabalpur stretch) with AI prediction, Digital Twin, Satellite Intelligence, and citizen reporting." />
 
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -52,6 +52,29 @@
           <span>Virtual Health Dashboard</span>
         </button>
 
+        <button class="nav-item" data-target="prediction-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+          </span>
+          <span>AI Prediction Engine</span>
+          <span class="nav-badge ai">72h</span>
+        </button>
+
+        <button class="nav-item" data-target="twin-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          </span>
+          <span>Narmada Digital Twin</span>
+          <span class="nav-badge">3D</span>
+        </button>
+
+        <button class="nav-item" data-target="satellite-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+          </span>
+          <span>Satellite Intelligence</span>
+        </button>
+
         <button class="nav-item" data-target="analytics-section">
           <span class="nav-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
@@ -97,7 +120,6 @@
 
     <!-- Main Content -->
     <main class="main-content">
-      <!-- Top Bar -->
       <header class="topbar">
         <div class="topbar-left">
           <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
@@ -127,7 +149,6 @@
 
       <!-- SECTION 1: VIRTUAL RIVER HEALTH DASHBOARD -->
       <section class="content-section active" id="dashboard-section">
-        <!-- Hero Virtual River Status & Gauge -->
         <div class="hero-grid">
           <div class="glass-card hero-gauge-card">
             <div class="card-header">
@@ -174,12 +195,9 @@
               </div>
             </div>
 
-            <div class="river-ribbon" id="riverRibbon">
-              <!-- Populated dynamically with Bargi -> Bhedaghat nodes -->
-            </div>
+            <div class="river-ribbon" id="riverRibbon"></div>
           </div>
 
-          <!-- Virtual Conservation What-If Simulator -->
           <div class="glass-card simulator-card">
             <div class="card-header">
               <div>
@@ -226,7 +244,6 @@
           </div>
         </div>
 
-        <!-- KPI Summary Row -->
         <div class="kpi-grid">
           <div class="glass-card kpi-card">
             <span class="kpi-label">Critical Hotspots</span>
@@ -250,7 +267,6 @@
           </div>
         </div>
 
-        <!-- Quick Station Status Cards -->
         <div class="glass-card">
           <div class="card-header">
             <div>
@@ -259,13 +275,182 @@
             </div>
             <button class="btn-primary-sm" data-jump="reporting-section">+ Report Issue</button>
           </div>
-          <div class="station-cards-grid" id="stationCardsGrid">
-            <!-- Dynamically rendered -->
+          <div class="station-cards-grid" id="stationCardsGrid"></div>
+        </div>
+      </section>
+
+      <!-- FEATURE 1: AI POLLUTION PREDICTION ENGINE -->
+      <section class="content-section" id="prediction-section">
+        <div class="glass-card analytics-toolbar">
+          <div>
+            <span class="eyebrow">Feature 1 · Predictive Environmental AI</span>
+            <h2>AI Pollution Prediction Engine (24h · 48h · 72h)</h2>
+          </div>
+          <div class="toolbar-actions flex-wrap">
+            <select id="predStationSelect" class="select-input" aria-label="Prediction station"></select>
+            <select id="predScenarioSelect" class="select-input" aria-label="Forecast driver">
+              <option value="normal">Normal Urban Drain Flow</option>
+              <option value="festival">Festival Footfall &amp; Ritual Surge</option>
+              <option value="rain-flush">Pre-Rain First-Flush Drain Overflow</option>
+              <option value="dam-release">Bargi Dam Ecological Dilution Release</option>
+            </select>
+            <select id="predHorizonSelect" class="select-input" aria-label="Forecast horizon">
+              <option value="72">Next 72 Hours</option>
+              <option value="48">Next 48 Hours</option>
+              <option value="24">Next 24 Hours</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pred-kpi-grid" id="predHorizonCards"></div>
+
+        <div class="prediction-layout">
+          <div class="glass-card chart-card">
+            <div class="card-header">
+              <h3 id="predChartTitle">Predicted WQI Trajectory</h3>
+              <span class="chart-hint">Includes AI uncertainty band &amp; critical threshold</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="predictionChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Automated Risk Detection</span>
+                <h3>AI Early Warnings</h3>
+              </div>
+            </div>
+            <div class="ai-warnings-list" id="aiWarningsList"></div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 2: WATER QUALITY VISUALIZATION -->
+      <!-- FEATURE 2: NARMADA DIGITAL TWIN -->
+      <section class="content-section" id="twin-section">
+        <div class="glass-card analytics-toolbar">
+          <div>
+            <span class="eyebrow">Feature 2 · Real-Time Hydrological Model</span>
+            <h2>Narmada Digital Twin (Interactive 2D / 3D)</h2>
+          </div>
+          <div class="toolbar-actions">
+            <div class="segmented-control">
+              <button class="seg-btn" data-twin-view="2d">2D Top View</button>
+              <button class="seg-btn active" data-twin-view="3d">3D Isometric</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="twin-layout">
+          <div class="glass-card twin-canvas-card">
+            <div class="twin-node-bar" id="twinStationPills"></div>
+            <canvas id="digitalTwinCanvas" class="twin-canvas"></canvas>
+            <p class="map-tip">Click any glowing station pylon on the Digital Twin (or pills above) to inspect plume dispersion and water chemistry.</p>
+          </div>
+
+          <div class="twin-side-col">
+            <div class="glass-card" id="twinStationInspector"></div>
+
+            <div class="glass-card">
+              <div class="card-header">
+                <div>
+                  <span class="eyebrow">Scenario Simulation</span>
+                  <h3>Interactive Clean-Up Toggles</h3>
+                </div>
+              </div>
+              <div class="twin-toggles">
+                <label class="toggle-row">
+                  <input type="checkbox" id="twinTilwaraToggle" />
+                  <span>Intercept Tilwaraghat Drain → STP</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="twinKhandariToggle" />
+                  <span>Activate Khandari Bio-Remediation</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="twinGwarighatToggle" />
+                  <span>Gwarighat Floating Waste Barriers</span>
+                </label>
+                <label class="toggle-row">
+                  <input type="checkbox" id="twinBargiToggle" />
+                  <span>Bargi Dam Ecological Flow Release</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURE 4: SATELLITE INTELLIGENCE MODULE -->
+      <section class="content-section" id="satellite-section">
+        <div class="glass-card analytics-toolbar">
+          <div>
+            <span class="eyebrow">Feature 4 · Earth Observation &amp; Land-Use</span>
+            <h2>Satellite Intelligence Module</h2>
+          </div>
+          <div class="toolbar-actions flex-wrap">
+            <div class="segmented-control">
+              <button class="seg-btn active" data-sat-mode="true-color">True Color</button>
+              <button class="seg-btn" data-sat-mode="ndti">NDTI Sediment</button>
+              <button class="seg-btn" data-sat-mode="ndvi">NDVI Vegetation</button>
+              <button class="seg-btn" data-sat-mode="landuse">Land-Use Sprawl</button>
+            </div>
+            <div class="segmented-control">
+              <button class="seg-btn" data-sat-year="2020">2020</button>
+              <button class="seg-btn" data-sat-year="2023">2023</button>
+              <button class="seg-btn active" data-sat-year="2026">2026</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Riparian Green Cover</span>
+            <strong class="kpi-value success" id="satVegCover">54.8%</strong>
+            <span class="kpi-foot">NDVI Bank Buffer Zone</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Sedimentation Footprint</span>
+            <strong class="kpi-value warning" id="satSedimentArea">29.6 ha</strong>
+            <span class="kpi-foot">Detected Silt &amp; Sandbars</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Bank Urban Encroachment</span>
+            <strong class="kpi-value danger" id="satEncroachment">33.9%</strong>
+            <span class="kpi-foot">Impervious Drain Catchments</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Mean NDTI Turbidity</span>
+            <strong class="kpi-value accent" id="satNdtiIndex">+0.51</strong>
+            <span class="kpi-foot">Suspended Particulate Signature</span>
+          </div>
+        </div>
+
+        <div class="hotspot-layout">
+          <div class="glass-card map-card">
+            <div class="card-header">
+              <div>
+                <h3>Narmada Orbital Imagery — Jabalpur Stretch</h3>
+                <span class="chart-hint" id="satEraSummary">Loading orbital observation summary...</span>
+              </div>
+            </div>
+            <div id="satelliteMap" class="map-container"></div>
+          </div>
+
+          <div class="glass-card hotspot-list-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Detected Environmental Changes</span>
+                <h3>Sedimentation &amp; Land-Use Zones</h3>
+              </div>
+            </div>
+            <div class="sat-zone-list" id="satChangeCards"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WATER QUALITY VISUALIZATION -->
       <section class="content-section" id="analytics-section">
         <div class="analytics-toolbar glass-card">
           <div>
@@ -316,7 +501,6 @@
           </div>
         </div>
 
-        <!-- Detailed Sample Data Table -->
         <div class="glass-card">
           <div class="card-header">
             <h3>Complete Water Quality Sample Dataset</h3>
@@ -342,7 +526,7 @@
         </div>
       </section>
 
-      <!-- SECTION 3: POLLUTION HOTSPOT IDENTIFICATION -->
+      <!-- POLLUTION HOTSPOT IDENTIFICATION -->
       <section class="content-section" id="hotspots-section">
         <div class="hotspot-layout">
           <div class="glass-card map-card">
@@ -369,14 +553,12 @@
                 <h2>Identified Pollution Hotspots</h2>
               </div>
             </div>
-            <div class="hotspot-list" id="hotspotPriorityList">
-              <!-- Dynamically sorted worst-first -->
-            </div>
+            <div class="hotspot-list" id="hotspotPriorityList"></div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 4: RIVER POLLUTION REPORTING -->
+      <!-- RIVER POLLUTION REPORTING -->
       <section class="content-section" id="reporting-section">
         <div class="reporting-layout">
           <form class="glass-card report-form" id="pollutionReportForm">
@@ -390,9 +572,7 @@
             <div class="form-row">
               <div class="form-group">
                 <label for="reportLocation">Ghat / Monitoring Zone *</label>
-                <select id="reportLocation" class="select-input" required>
-                  <!-- Populated from MONITORING_STATIONS -->
-                </select>
+                <select id="reportLocation" class="select-input" required></select>
               </div>
               <div class="form-group">
                 <label for="reportCategory">Pollution Type *</label>
@@ -462,14 +642,12 @@
                 <option value="Moderate">Moderate</option>
               </select>
             </div>
-            <div class="reports-feed" id="reportsFeed">
-              <!-- Rendered dynamically -->
-            </div>
+            <div class="reports-feed" id="reportsFeed"></div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5: ENVIRONMENTAL AWARENESS ASSISTANT -->
+      <!-- ENVIRONMENTAL AWARENESS ASSISTANT -->
       <section class="content-section" id="assistant-section">
         <div class="assistant-layout">
           <div class="glass-card chat-window">
@@ -487,15 +665,15 @@
             <div class="chat-messages" id="chatMessages"></div>
 
             <div class="quick-prompts" id="quickPrompts">
+              <button class="prompt-chip" data-prompt="Predict pollution for the next 72 hours">72h AI Prediction?</button>
+              <button class="prompt-chip" data-prompt="Explain the Narmada Digital Twin">How Digital Twin works</button>
+              <button class="prompt-chip" data-prompt="What did Satellite Intelligence detect?">Satellite findings</button>
               <button class="prompt-chip" data-prompt="Which ghat is most polluted right now?">Most polluted ghat?</button>
-              <button class="prompt-chip" data-prompt="Why are drains polluting Narmada in Jabalpur?">Jabalpur NGT drain issue</button>
               <button class="prompt-chip" data-prompt="Explain DO and BOD simply">What are DO &amp; BOD?</button>
-              <button class="prompt-chip" data-prompt="How can citizens help protect Narmada?">How can citizens help?</button>
-              <button class="prompt-chip" data-prompt="What is the current virtual WQI score?">Current river health</button>
             </div>
 
             <form class="chat-input-bar" id="chatForm">
-              <input type="text" id="chatInput" class="text-input" placeholder="Ask about Narmada water quality, hotspots, pH/BOD, or conservation..." autocomplete="off" />
+              <input type="text" id="chatInput" class="text-input" placeholder="Ask about Narmada predictions, digital twin, satellite data, or hotspots..." autocomplete="off" />
               <button type="submit" class="btn-primary">Ask</button>
             </form>
           </div>
@@ -541,7 +719,14 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
-  <!-- App Logic -->
-  <script type="module" src="js/app.js"></script>
+  <!-- Classic defer scripts (works via file:// AND http:// / Vercel) -->
+  <script defer src="js/data.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/map.js"></script>
+  <script defer src="js/assistant.js"></script>
+  <script defer src="js/prediction.js"></script>
+  <script defer src="js/twin.js"></script>
+  <script defer src="js/satellite.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
