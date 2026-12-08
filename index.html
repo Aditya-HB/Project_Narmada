@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Narmada — River Conservation &amp; Environmental Intelligence</title>
+  <meta name="description" content="Technology-driven solution to monitor, identify, and reduce pollution in the Narmada River (Jabalpur stretch) with citizen participation, virtual health dashboard, and AI eco-assistant." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- App Styles -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none">
+            <defs>
+              <linearGradient id="waveGrad" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#22d3ee" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <rect width="36" height="36" rx="10" fill="rgba(34,211,238,0.12)" stroke="url(#waveGrad)" stroke-width="1.5"/>
+            <path d="M7 20c3-4 6-4 9 0s6 4 9 0 3-2 4-1" stroke="url(#waveGrad)" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M7 14c3-3.5 6-3.5 9 0s6 3.5 9 0" stroke="#38bdf8" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+          </svg>
+        </div>
+        <div>
+          <span class="brand-title">Project Narmada</span>
+          <span class="brand-sub">Jabalpur River Intelligence</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu" aria-label="Main navigation">
+        <button class="nav-item active" data-target="dashboard-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+          </span>
+          <span>Virtual Health Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-target="analytics-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-4 4 3 5-6"/></svg>
+          </span>
+          <span>Water Quality Analytics</span>
+        </button>
+
+        <button class="nav-item" data-target="hotspots-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          </span>
+          <span>Pollution Hotspots</span>
+          <span class="nav-badge danger" id="hotspotBadge">2</span>
+        </button>
+
+        <button class="nav-item" data-target="reporting-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01"/><path d="M10.3 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/></svg>
+          </span>
+          <span>Report Pollution</span>
+          <span class="nav-badge" id="reportBadge">3</span>
+        </button>
+
+        <button class="nav-item" data-target="assistant-section">
+          <span class="nav-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </span>
+          <span>Awareness Assistant</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ngt-card">
+          <div class="ngt-pill">NGT Context · Jabalpur</div>
+          <p>Tracks untreated drain diversions, sewer connection gaps &amp; citizen-verified ghat alerts.</p>
+        </div>
+        <button class="btn-outline full-width" id="exportDataBtn">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Basin Report (JSON)
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-title" id="pageTitle">Virtual River Health Dashboard</h1>
+            <p class="page-subtitle">Narmada Basin · Bargi Dam to Bhedaghat (Jabalpur Stretch)</p>
+          </div>
+        </div>
+
+        <div class="topbar-controls">
+          <div class="control-group">
+            <label for="seasonSelect">Sample Season</label>
+            <select id="seasonSelect" class="select-input">
+              <option value="post-monsoon">Post-Monsoon (Current)</option>
+              <option value="pre-monsoon">Pre-Monsoon (Low Flow)</option>
+              <option value="monsoon">Monsoon (High Runoff)</option>
+            </select>
+          </div>
+          <div class="live-status">
+            <span class="pulse-dot"></span>
+            <span>7 Stations Active</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- SECTION 1: VIRTUAL RIVER HEALTH DASHBOARD -->
+      <section class="content-section active" id="dashboard-section">
+        <!-- Hero Virtual River Status & Gauge -->
+        <div class="hero-grid">
+          <div class="glass-card hero-gauge-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Virtual River Twin</span>
+                <h2>Narmada Stretch Health Index</h2>
+              </div>
+              <span class="status-pill" id="overallStatusPill">Moderate</span>
+            </div>
+
+            <div class="gauge-wrapper">
+              <div class="svg-gauge">
+                <svg viewBox="0 0 180 180">
+                  <circle class="gauge-track" cx="90" cy="90" r="74" />
+                  <circle class="gauge-progress" id="wqiGaugeCircle" cx="90" cy="90" r="74" />
+                </svg>
+                <div class="gauge-center">
+                  <span class="gauge-score" id="overallWqiValue">--</span>
+                  <span class="gauge-label">/ 100 WQI</span>
+                </div>
+              </div>
+
+              <div class="gauge-metrics">
+                <div class="mini-metric">
+                  <span>Avg Dissolved O₂</span>
+                  <strong id="avgDoValue">-- mg/L</strong>
+                  <small>CPCB Safe ≥ 5.0 mg/L</small>
+                </div>
+                <div class="mini-metric">
+                  <span>Avg BOD Load</span>
+                  <strong id="avgBodValue">-- mg/L</strong>
+                  <small>CPCB Safe ≤ 3.0 mg/L</small>
+                </div>
+                <div class="mini-metric">
+                  <span>Avg pH Balance</span>
+                  <strong id="avgPhValue">--</strong>
+                  <small>Ideal 6.5 – 8.5</small>
+                </div>
+                <div class="mini-metric">
+                  <span>Fecal Coliform</span>
+                  <strong id="avgColiformValue">-- MPN</strong>
+                  <small>Bathing ≤ 500 MPN</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="river-ribbon" id="riverRibbon">
+              <!-- Populated dynamically with Bargi -> Bhedaghat nodes -->
+            </div>
+          </div>
+
+          <!-- Virtual Conservation What-If Simulator -->
+          <div class="glass-card simulator-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Impact Simulation Engine</span>
+                <h2>Conservation &amp; Drain Treatment Simulator</h2>
+              </div>
+              <button class="btn-ghost" id="resetSimBtn">Reset</button>
+            </div>
+            <p class="sim-desc">
+              Test how closing Jabalpur's sewer gaps and diverting untreated drains virtually improves Narmada's Water Quality Index.
+            </p>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="drainDiversionSlider">Untreated Drain Diversion to STP</label>
+                <span class="mono-val" id="drainDiversionVal">0%</span>
+              </div>
+              <input type="range" id="drainDiversionSlider" min="0" max="100" value="0" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="ritualCleanupSlider">Ghat Solid &amp; Ritual Waste Interception</label>
+                <span class="mono-val" id="ritualCleanupVal">0%</span>
+              </div>
+              <input type="range" id="ritualCleanupSlider" min="0" max="100" value="0" />
+            </div>
+
+            <div class="slider-block">
+              <div class="slider-top">
+                <label for="bioremediationSlider">In-Stream Bio-Remediation &amp; Aeration</label>
+                <span class="mono-val" id="bioremediationVal">0%</span>
+              </div>
+              <input type="range" id="bioremediationSlider" min="0" max="100" value="0" />
+            </div>
+
+            <div class="sim-outcome" id="simOutcomeBox">
+              <div>
+                <span class="sim-tag">Projected Outcome</span>
+                <p id="simOutcomeText">Adjust sliders above to simulate Narmada recovery.</p>
+              </div>
+              <div class="sim-delta" id="simDeltaBadge">+0 WQI</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI Summary Row -->
+        <div class="kpi-grid">
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Critical Hotspots</span>
+            <strong class="kpi-value danger" id="kpiCriticalCount">2</strong>
+            <span class="kpi-foot">WQI &lt; 50 · Immediate Drain Interception</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Moderate Risk Ghats</span>
+            <strong class="kpi-value warning" id="kpiModerateCount">2</strong>
+            <span class="kpi-foot">WQI 50–74 · Ritual &amp; Greywater Load</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Healthy Zones</span>
+            <strong class="kpi-value success" id="kpiHealthyCount">3</strong>
+            <span class="kpi-foot">WQI ≥ 75 · Bathing &amp; Ecological Safe</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Citizen Pollution Reports</span>
+            <strong class="kpi-value accent" id="kpiReportsCount">3</strong>
+            <span class="kpi-foot">Synced with Live Hotspot Map</span>
+          </div>
+        </div>
+
+        <!-- Quick Station Status Cards -->
+        <div class="glass-card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Live Stretch Telemetry (Sample Data)</span>
+              <h2>Monitoring Stations — Bargi to Bhedaghat</h2>
+            </div>
+            <button class="btn-primary-sm" data-jump="reporting-section">+ Report Issue</button>
+          </div>
+          <div class="station-cards-grid" id="stationCardsGrid">
+            <!-- Dynamically rendered -->
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: WATER QUALITY VISUALIZATION -->
+      <section class="content-section" id="analytics-section">
+        <div class="analytics-toolbar glass-card">
+          <div>
+            <span class="eyebrow">Sample Water Chemistry</span>
+            <h2>CPCB Parameter Visualization</h2>
+          </div>
+          <div class="toolbar-actions">
+            <label for="paramSelect">Compare Parameter:</label>
+            <select id="paramSelect" class="select-input">
+              <option value="do">Dissolved Oxygen (mg/L)</option>
+              <option value="bod">Biochemical Oxygen Demand (mg/L)</option>
+              <option value="turbidity">Turbidity (NTU)</option>
+              <option value="coliform">Fecal Coliform (MPN/100ml)</option>
+              <option value="ph">pH Level</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="charts-grid">
+          <div class="glass-card chart-card wide">
+            <div class="card-header">
+              <h3>Downstream River Profile — WQI &amp; Dissolved Oxygen</h3>
+              <span class="chart-hint">Notice oxygen drop at Tilwaraghat &amp; recovery at Dhuandhar Falls</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="profileChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <div class="card-header">
+              <h3 id="barChartTitle">Dissolved Oxygen vs Safe Threshold</h3>
+              <span class="chart-hint">Station-wise sample data</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="parameterBarChart"></canvas>
+            </div>
+          </div>
+
+          <div class="glass-card chart-card">
+            <div class="card-header">
+              <h3>Jabalpur Pollution Source Attribution</h3>
+              <span class="chart-hint">Estimated load share</span>
+            </div>
+            <div class="chart-box">
+              <canvas id="sourcesDoughnutChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Sample Data Table -->
+        <div class="glass-card">
+          <div class="card-header">
+            <h3>Complete Water Quality Sample Dataset</h3>
+            <span class="chart-hint">Updates dynamically with Season &amp; Simulator</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Station / Ghat</th>
+                  <th>pH</th>
+                  <th>DO (mg/L)</th>
+                  <th>BOD (mg/L)</th>
+                  <th>Turbidity (NTU)</th>
+                  <th>Coliform (MPN)</th>
+                  <th>WQI</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="sampleDataTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: POLLUTION HOTSPOT IDENTIFICATION -->
+      <section class="content-section" id="hotspots-section">
+        <div class="hotspot-layout">
+          <div class="glass-card map-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Geospatial Intelligence</span>
+                <h2>Jabalpur Narmada Hotspot Map</h2>
+              </div>
+              <div class="map-legend">
+                <span class="legend-item"><i class="dot healthy"></i>Healthy</span>
+                <span class="legend-item"><i class="dot moderate"></i>Moderate</span>
+                <span class="legend-item"><i class="dot critical"></i>Hotspot</span>
+                <span class="legend-item"><i class="dot citizen"></i>Citizen Pin</span>
+              </div>
+            </div>
+            <div id="narmadaMap" class="map-container"></div>
+            <p class="map-tip">Tip: Click any marker to inspect sewer-gap risk, or click anywhere on the river stretch to pre-fill coordinates in the Pollution Report form.</p>
+          </div>
+
+          <div class="glass-card hotspot-list-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Priority Remediation Queue</span>
+                <h2>Identified Pollution Hotspots</h2>
+              </div>
+            </div>
+            <div class="hotspot-list" id="hotspotPriorityList">
+              <!-- Dynamically sorted worst-first -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: RIVER POLLUTION REPORTING -->
+      <section class="content-section" id="reporting-section">
+        <div class="reporting-layout">
+          <form class="glass-card report-form" id="pollutionReportForm">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Citizen Participation</span>
+                <h2>Submit River Pollution Report</h2>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reportLocation">Ghat / Monitoring Zone *</label>
+                <select id="reportLocation" class="select-input" required>
+                  <!-- Populated from MONITORING_STATIONS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reportCategory">Pollution Type *</label>
+                <select id="reportCategory" class="select-input" required>
+                  <option value="Untreated Drain / Sewage">Untreated Drain / Sewage</option>
+                  <option value="Plastic & Ritual Waste">Plastic &amp; Ritual Waste</option>
+                  <option value="Industrial / Chemical Foam">Industrial / Chemical Foam</option>
+                  <option value="Solid Waste Dumping">Solid Waste Dumping</option>
+                  <option value="Algal Bloom / Dead Organic">Algal Bloom / Dead Organic</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reportSeverity">Severity Level *</label>
+                <select id="reportSeverity" class="select-input" required>
+                  <option value="Critical">Critical (Active Untreated Discharge)</option>
+                  <option value="High">High (Heavy Contamination)</option>
+                  <option value="Moderate">Moderate (Visible Litter / Foam)</option>
+                  <option value="Low">Low (Minor Litter)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reporterName">Your Name (Optional)</label>
+                <input type="text" id="reporterName" class="text-input" placeholder="e.g. Ananya Sharma" />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="reportCoords">Pinned Coordinates (Auto / Map Click)</label>
+                <input type="text" id="reportCoords" class="text-input mono" readonly value="23.1139, 79.8886" />
+              </div>
+              <div class="form-group">
+                <label for="reportPhoto">Evidence Photo (Optional)</label>
+                <input type="file" id="reportPhoto" class="file-input" accept="image/*" />
+              </div>
+            </div>
+
+            <div id="photoPreviewWrap" class="photo-preview hidden">
+              <img id="photoPreviewImg" alt="Uploaded evidence preview" />
+              <button type="button" class="btn-ghost" id="clearPhotoBtn">Remove photo</button>
+            </div>
+
+            <div class="form-group">
+              <label for="reportDescription">Observation Details *</label>
+              <textarea id="reportDescription" class="textarea-input" rows="3" required placeholder="Describe drain outflow, color, odor, or waste buildup near the ghat..."></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Submit &amp; Pin to Map</button>
+              <span class="form-feedback" id="formFeedback"></span>
+            </div>
+          </form>
+
+          <div class="glass-card reports-feed-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Community Watchlist</span>
+                <h2>Live Citizen Reports</h2>
+              </div>
+              <select id="reportFilter" class="select-input">
+                <option value="all">All Severities</option>
+                <option value="Critical">Critical Only</option>
+                <option value="High">High</option>
+                <option value="Moderate">Moderate</option>
+              </select>
+            </div>
+            <div class="reports-feed" id="reportsFeed">
+              <!-- Rendered dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: ENVIRONMENTAL AWARENESS ASSISTANT -->
+      <section class="content-section" id="assistant-section">
+        <div class="assistant-layout">
+          <div class="glass-card chat-window">
+            <div class="card-header">
+              <div class="assistant-identity">
+                <div class="assistant-avatar">NM</div>
+                <div>
+                  <h2>Narmada Mitra — Environmental Awareness Assistant</h2>
+                  <span class="online-tag">Data-Aware River Conservation Guide</span>
+                </div>
+              </div>
+              <button class="btn-ghost" id="clearChatBtn">Clear Chat</button>
+            </div>
+
+            <div class="chat-messages" id="chatMessages"></div>
+
+            <div class="quick-prompts" id="quickPrompts">
+              <button class="prompt-chip" data-prompt="Which ghat is most polluted right now?">Most polluted ghat?</button>
+              <button class="prompt-chip" data-prompt="Why are drains polluting Narmada in Jabalpur?">Jabalpur NGT drain issue</button>
+              <button class="prompt-chip" data-prompt="Explain DO and BOD simply">What are DO &amp; BOD?</button>
+              <button class="prompt-chip" data-prompt="How can citizens help protect Narmada?">How can citizens help?</button>
+              <button class="prompt-chip" data-prompt="What is the current virtual WQI score?">Current river health</button>
+            </div>
+
+            <form class="chat-input-bar" id="chatForm">
+              <input type="text" id="chatInput" class="text-input" placeholder="Ask about Narmada water quality, hotspots, pH/BOD, or conservation..." autocomplete="off" />
+              <button type="submit" class="btn-primary">Ask</button>
+            </form>
+          </div>
+
+          <div class="glass-card awareness-guide-card">
+            <div class="card-header">
+              <div>
+                <span class="eyebrow">Citizen Action Playbook</span>
+                <h2>Narmada Conservation Guide</h2>
+              </div>
+            </div>
+            <div class="guide-cards">
+              <div class="guide-item">
+                <h4>1. Zero-Plastic &amp; Eco-Rituals</h4>
+                <p>Use biodegradable leaf bowls (dona-pattal) and natural clay idols. Never discard polythene or synthetic flowers at Gwarighat or Tilwaraghat.</p>
+              </div>
+              <div class="guide-item">
+                <h4>2. Sewer Connection &amp; Greywater Vigilance</h4>
+                <p>Report broken sewer lines or raw drain bypasses near Khandari/Tilwara immediately using the Pollution Reporting tab.</p>
+              </div>
+              <div class="guide-item">
+                <h4>3. Understanding Water Safety</h4>
+                <p>Safe bathing water (CPCB Class B) needs <strong>DO ≥ 5 mg/L</strong>, <strong>BOD ≤ 3 mg/L</strong>, and <strong>Fecal Coliform ≤ 500 MPN/100ml</strong>.</p>
+              </div>
+              <div class="guide-item">
+                <h4>4. Phosphate-Free Washing</h4>
+                <p>Avoid washing clothes or vehicles directly on river steps; detergent phosphates trigger toxic algal blooms.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Quick Assistant Shortcut -->
+  <button class="floating-assistant-btn" id="floatingAssistantBtn" title="Open Narmada Mitra Assistant">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+    <span>Ask Narmada Mitra</span>
+  </button>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+
+  <!-- App Logic -->
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
