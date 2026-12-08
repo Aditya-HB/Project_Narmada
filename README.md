@@ -20,6 +20,12 @@ A technology-driven web platform designed to monitor, identify, and reduce pollu
    - Community Watchlist feed with severity filtering, issue confirmation upvotes, and one-click JSON basin report export.
 5. **Environmental Awareness Assistant (`Narmada Mitra`)**
    - Data-aware conversational assistant that reads live dashboard telemetry and explains CPCB water quality standards, Jabalpur drain issues, and citizen actions.
+6. **AI Pollution Prediction Engine (24h · 48h · 72h)**
+   - Forecasts WQI and BOD trajectories across 24, 48, and 72 hours under selectable flow/festival/rain scenarios with confidence bands and automated early-warning alerts.
+7. **Narmada Digital Twin (Interactive 2D / 3D)**
+   - Animated canvas river twin from Bargi Dam to Bhedaghat showing flowing water, live drain pollution plumes, clickable station pylons, and real-time clean-up scenario toggles.
+8. **Satellite Intelligence Module**
+   - High-resolution Esri satellite imagery of Jabalpur's Narmada stretch with NDTI sedimentation, NDVI riparian vegetation, land-use sprawl overlays, and 2020–2026 temporal comparison.
 
 ---
 
@@ -27,17 +33,20 @@ A technology-driven web platform designed to monitor, identify, and reduce pollu
 
 ```text
 project-narmada/
-├── index.html          # Main application layout & 5 feature modules
+├── index.html          # Main application layout & 8 feature modules
 ├── vercel.json         # Vercel static deployment & security headers config
 ├── .gitignore          # Git ignore rules
 ├── README.md           # Documentation & deployment steps
 ├── css/
 │   └── styles.css      # Glassmorphism Environmental Intelligence UI
 └── js/
-    ├── data.js         # Jabalpur Narmada sample dataset & WQI formula
+    ├── data.js         # Jabalpur Narmada dataset, satellite eras & WQI formula
     ├── charts.js       # Chart.js river profile, benchmark & source charts
     ├── map.js          # Leaflet.js geospatial hotspot & citizen pin map
     ├── assistant.js    # Narmada Mitra data-aware conservation assistant
+    ├── prediction.js   # 24h/48h/72h AI Pollution Prediction Engine
+    ├── twin.js         # Interactive 2D/3D Narmada Digital Twin simulation
+    ├── satellite.js    # Satellite imagery, NDTI/NDVI overlays & change tracking
     └── app.js          # State management, simulator, reporting & routing
 ```
 
@@ -45,7 +54,7 @@ project-narmada/
 
 ## Run Locally
 
-Because the app uses ES6 modules (`type="module"`), run it via a local HTTP server:
+You can open `index.html` directly in your browser, or run a local HTTP server:
 
 ```bash
 # Using Python 3
