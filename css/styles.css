@@ -1068,3 +1068,265 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 }
+
+/* === NEW FEATURES: AI PREDICTION, DIGITAL TWIN, SATELLITE === */
+.nav-badge.ai {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.segmented-control {
+  display: inline-flex;
+  background: rgba(7, 15, 29, 0.85);
+  border: 1px solid rgba(148, 169, 201, 0.2);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 4px;
+}
+.seg-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.seg-btn.active {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(16, 185, 129, 0.2));
+  color: #ffffff;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+}
+
+/* Feature 1: AI Prediction Engine */
+.pred-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.pred-kpi-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 15px 18px;
+}
+.pred-kpi-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 6px 0 4px;
+}
+.pred-kpi-row strong {
+  font-size: 1.55rem;
+  font-family: "JetBrains Mono", monospace;
+}
+.pred-kpi-card small {
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+}
+
+.prediction-layout {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+}
+.ai-warnings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.ai-warning-card {
+  background: rgba(7, 17, 32, 0.78);
+  border-left: 4px solid var(--amber);
+  border-radius: 10px;
+  padding: 13px;
+}
+.ai-warning-card.critical { border-left-color: var(--rose); }
+.ai-warning-card.healthy { border-left-color: var(--emerald); }
+.ai-warning-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.ai-warning-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+/* Feature 2: Narmada Digital Twin */
+.twin-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+}
+.twin-canvas-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.twin-node-bar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.twin-node-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(7, 17, 32, 0.85);
+  border: 1px solid rgba(148, 169, 201, 0.2);
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.twin-node-pill.active {
+  border-color: var(--cyan);
+  color: #ffffff;
+  background: rgba(34, 211, 238, 0.16);
+}
+.twin-node-pill i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.twin-canvas {
+  width: 100%;
+  height: 410px;
+  border-radius: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  cursor: pointer;
+  display: block;
+}
+.twin-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.twin-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.twin-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.twin-metrics-grid div {
+  background: rgba(7, 17, 32, 0.7);
+  border: 1px solid rgba(148, 169, 201, 0.12);
+  border-radius: 10px;
+  padding: 9px 11px;
+}
+.twin-metrics-grid span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+}
+.twin-metrics-grid strong {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.98rem;
+}
+.twin-issue {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+.twin-toggles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(7, 17, 32, 0.72);
+  border: 1px solid rgba(148, 169, 201, 0.15);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+.toggle-row input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--cyan);
+}
+
+/* Feature 4: Satellite Intelligence Module */
+.sat-zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  max-height: 460px;
+  overflow-y: auto;
+}
+.sat-zone-card {
+  text-align: left;
+  width: 100%;
+  background: rgba(7, 17, 32, 0.82);
+  border: 1px solid rgba(148, 169, 201, 0.15);
+  border-left: 4px solid var(--cyan);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--text-primary);
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.sat-zone-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--cyan);
+}
+.sat-zone-card.critical { border-left-color: var(--rose); }
+.sat-zone-card.moderate { border-left-color: var(--amber); }
+.sat-zone-card.healthy { border-left-color: var(--emerald); }
+.sat-zone-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.sat-zone-indices {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  color: #a5f3fc;
+  margin-bottom: 6px;
+}
+.sat-zone-card p {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1100px) {
+  .prediction-layout, .twin-layout {
+    grid-template-columns: 1fr;
+  }
+  .pred-kpi-grid {
+    grid-template-columns: 1fr;
+  }
+}
